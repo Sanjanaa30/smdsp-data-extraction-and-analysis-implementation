@@ -157,7 +157,7 @@ def crawl_comments_for_subreddit(
         queue=f"enqueue-crawl-comments-{subreddit_name}",
         jobtype=f"enqueue_crawl_comments_{subreddit_name}",
         delayedTimer=datetime.timedelta(minutes=5),
-        args=[subreddit_name.lower()],
+        args=[subreddit_name.lower(), score_toxicity],
     )
     logger.info(f"Completed Scheduling Job for collecting {subreddit_name}")
 

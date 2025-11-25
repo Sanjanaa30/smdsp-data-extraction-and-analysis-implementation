@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from .fileUtils import save_plot
 
 
-def bar_chart(chan_stats: dict, reddit_stats: dict, xlabel, ylabel, title):
+def bar_chart(data1: dict, data2: dict, xlabel, ylabel, title):
     """
     Create a grouped bar chart comparing toxicity metrics between 4chan and Reddit.
 
@@ -11,9 +12,9 @@ def bar_chart(chan_stats: dict, reddit_stats: dict, xlabel, ylabel, title):
         reddit_stats: Dictionary with toxicity metrics for Reddit
     """
     # Extract metrics and values
-    metrics = list(chan_stats.keys())
-    chan_values = [chan_stats[metric] for metric in metrics]
-    reddit_values = [reddit_stats[metric] for metric in metrics]
+    metrics = list(data1.keys())
+    chan_values = [data1[metric] for metric in metrics]
+    reddit_values = [data2[metric] for metric in metrics]
 
     # Set up the bar positions
     x = np.arange(len(metrics))
@@ -70,15 +71,73 @@ def bar_chart(chan_stats: dict, reddit_stats: dict, xlabel, ylabel, title):
 
     # Adjust layout and save
     plt.tight_layout()
-    # Create output directory if it doesn't exist and save
-    import os
+    save_plot(plt, title)
 
-    output_dir = "output"
-    os.makedirs(output_dir, exist_ok=True)
-    filename = title.replace(":", "").replace(" ", "_") + ".png"
-    filepath = os.path.join(output_dir, filename)
-    plt.savefig(filepath, dpi=300, bbox_inches="tight")
-    print(f"\nChart saved as '{filepath}'")
+    # Display the plot
+    plt.show()
+
+def line_chart(data, xlabel, ylabel, title):
+    """
+    Create a line chart to visualize trends over time.
+
+    Args:
+        data: Dictionary with labels as keys and values as data points,
+              or list of tuples [(label, value), ...]
+        xlabel: Label for x-axis
+        ylabel: Label for y-axis
+        title: Title for the chart
+    """
+    # Extract labels and values
+    if isinstance(data, dict):
+        labels = list(data.keys())
+        values = list(data.values())
+    else:
+        # Assume it's a list of tuples
+        labels = [item[0] for item in data]
+        values = [item[1] for item in data]
+    
+    # Convert datetime objects to strings if needed
+    labels = [str(label) if hasattr(label, 'strftime') else label for label in labels]
+
+    # Create the plot
+    fig, ax = plt.subplots(figsize=(14, 7))
+
+    # Create line plot
+    ax.plot(
+        range(len(labels)),
+        values,
+        marker='o',
+        linewidth=2,
+        markersize=8,
+        color='steelblue',
+        markerfacecolor='coral',
+        markeredgecolor='black',
+        markeredgewidth=1.5
+    )
+
+    # Customize the chart
+    ax.set_xlabel(xlabel, fontsize=13, fontweight="bold")
+    ax.set_ylabel(ylabel, fontsize=13, fontweight="bold")
+    ax.set_title(title, fontsize=15, fontweight="bold", pad=20)
+    ax.set_xticks(range(len(labels)))
+    ax.set_xticklabels(labels, rotation=45, ha='right')
+    ax.grid(True, alpha=0.3, linestyle="--", linewidth=0.7)
+
+    # Add value labels on points
+    for i, value in enumerate(values):
+        ax.text(
+            i,
+            value,
+            f"{value:,.0f}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold"
+        )
+
+    # Adjust layout and save
+    plt.tight_layout()
+    save_plot(plt, title)
 
     # Display the plot
     plt.show()

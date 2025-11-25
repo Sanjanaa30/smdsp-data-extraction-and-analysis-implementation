@@ -29,6 +29,7 @@ Continuously ingests posts from selected **4chan boards** and **Reddit subreddit
 ## 🚀 Features
 - Continuous ingestion via long-running Faktory workers  
 - 4chan + Reddit collectors with configurable sources  
+- Toxicity scoring powered by Google Perspective API.
 - PostgreSQL persistence (SQL migrations included)  
 - 12-factor style config via `.env`  
 - Reproducible Python env with `uv` + `pyproject.toml`  
@@ -41,11 +42,13 @@ Continuously ingests posts from selected **4chan boards** and **Reddit subreddit
         │── constants/
         │── modal/
         │── utils/
+        │── backfill_enqueue_unscored.py
         │── board_crawler.py
         │── thread_crawler.py
         │── chan_client.py
         │── cold_start_crawler.py
         │── crawler.py
+        │── toxicity_consumer.py
         │── migrations/
         │── logs/
     reddit_crawler/
@@ -57,8 +60,13 @@ Continuously ingests posts from selected **4chan boards** and **Reddit subreddit
         │── reddit_client.py
         │── cold_start_crawler.py
         │── crawler.py
+        │── toxicity_consumer.py
         │── migrations/
         │── logs/
+    generate_plots/
+        │── constants/
+        │── utils/
+        │── mean_toxicity.py
     pyproject.toml
     .python-version
     uv.lock
@@ -148,12 +156,14 @@ Go to [http://localhost:7420] in your browser.
 
 ## 📚 Python Dependenices
 
-- psycopg2: PostgreSQL database adapter for Python.
-- pyfaktory: Client for interacting with the Faktory job queue.
-- python-dotenv: Loads environment variables from .env files.
-- requests: Simple HTTP library for making requests.
-- ruff: Fast, linting tool for Python code.
-- dotenv: Manages environment variables in Python applications.
+- **psycopg2**: PostgreSQL database adapter for Python.
+- **pyfaktory**: Client for interacting with the Faktory job queue.
+- **python**-dotenv: Loads environment variables from .env files.
+- **requests**: Simple HTTP library for making requests.
+- **ruff**: Fast, linting tool for Python code.
+- **dotenv**: Manages environment variables in Python applications.
+- **matplotlib**: Comprehensive plotting library for creating static, animated, and interactive visualizations in Python.
+- **pandas**: Powerful data analysis toolkit providing fast, flexible data structures like DataFrames for manipulating structured data.
 
 ## 🛠️ Tools 
 1. **UV**:

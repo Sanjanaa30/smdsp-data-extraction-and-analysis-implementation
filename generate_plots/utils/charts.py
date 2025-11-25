@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import seaborn as sns
 from .fileUtils import save_plot
 
 
@@ -140,4 +141,72 @@ def line_chart(data, xlabel, ylabel, title):
     save_plot(plt, title)
 
     # Display the plot
+    plt.show()
+
+
+# ========= NEW KDE FUNCTIONS BELOW =========
+
+def kde_plot_all(polarity_series, title):
+    """
+    KDE plot for overall sentiment distribution.
+
+    polarity_series: Pandas Series of polarity scores (float)
+    """
+    plt.figure(figsize=(10, 5))
+
+    sns.kdeplot(polarity_series.dropna(), fill=True, bw_adjust=0.7)
+
+    plt.title(title, fontsize=15)
+    plt.xlabel("Sentiment Polarity (Negative → Positive)", fontsize=13)
+    plt.ylabel("Density (Post Frequency)", fontsize=13)
+    plt.grid(alpha=0.3, linestyle="--")
+    plt.tight_layout()
+
+    save_plot(plt, title)
+    plt.show()
+
+
+def kde_plot_by_platform(ai_df, title):
+    """
+    KDE plot comparing sentiment distribution between platforms.
+
+    ai_df must have:
+      - 'platform' column (e.g., '4chan', 'Reddit')
+      - 'polarity' column (float)
+    """
+    plt.figure(figsize=(10, 5))
+
+    platform_colors = {
+        "4chan": "steelblue",
+        "Reddit": "coral",
+    }
+
+    has_any = False
+
+    for platform, color in platform_colors.items():
+        subset = ai_df[ai_df["platform"] == platform]["polarity"].dropna()
+        if subset.empty:
+            continue
+
+        has_any = True
+        sns.kdeplot(
+            subset,
+            fill=False,
+            bw_adjust=0.7,
+            label=platform,
+            color=color,
+            linewidth=2,
+        )
+
+    if not has_any:
+        return
+
+    plt.title(title, fontsize=15)
+    plt.xlabel("Sentiment Polarity (Negative → Positive)", fontsize=13)
+    plt.ylabel("Density (Post Frequency)", fontsize=13)
+    plt.legend()
+    plt.grid(alpha=0.3, linestyle="--")
+    plt.tight_layout()
+
+    save_plot(plt, title)
     plt.show()

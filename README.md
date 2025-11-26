@@ -66,7 +66,17 @@ Continuously ingests posts from selected **4chan boards** and **Reddit subreddit
     generate_plots/
         │── constants/
         │── utils/
-        │── mean_toxicity.py
+        │── 4chan_post_length_vs_toxicity.py
+        │── activity_snapshot.py
+        │── ai_modals_keywords_distribution.py
+        │── collect_ai_related_posts.py
+        │── cross_regional_activity.py
+        │── dataset_readability_summary.py
+        │── keywords_frequency_over_time.py
+        │── mean_toxicity.py    
+        │── policy_changes.py
+        │── reddit_post_length_vs_toxicity.py
+        │── toxicity_by_platform.py           
     pyproject.toml
     .python-version
     uv.lock
@@ -167,20 +177,20 @@ Go to [http://localhost:7420] in your browser.
 
 ## 🛠️ Tools 
 1. **UV**:
-    - command-line tool used to simplify the development workflow in Python projects, offering commands for project setup, virtual environments, and syncing dependencies.
-        - **uv init**: Initializes a new Python project, setting up required files and configurations.
-        - **uv venv**: Creates and manages a virtual environment for the project to isolate dependencies
-        - **uv add**: Installs and adds specified dependencies to the project.
-        - **uv sync**: Synchronizes project dependencies and ensures everything is up to date.
-        ### lint & format
-        - **uv run ruff check** : Runs ruff to check Python code for linting issues in the current directory.
-        - **uv run ruff format** : Uses ruff to automatically format Python code in the current directory.
+   - command-line tool used to simplify the development workflow in Python projects, offering commands for project setup, virtual environments, and syncing dependencies.
+      - **uv init**: Initializes a new Python project, setting up required files and configurations.
+      - **uv venv**: Creates and manages a virtual environment for the project to isolate dependencies
+      - **uv add**: Installs and adds specified dependencies to the project.
+      - **uv sync**: Synchronizes project dependencies and ensures everything is up to date.
+      ### lint & format
+      - **uv run ruff check** : Runs ruff to check Python code for linting issues in the current directory.
+      - **uv run ruff format** : Uses ruff to automatically format Python code in the current directory.
 
 2. **Faktory** 
-    - Faktory is a background job processing system that allows scheduling and managing queues of tasks across multiple workers. It helps in efficiently handling long-running jobs with support for retries, priorities, and fault tolerance.
+   - Faktory is a background job processing system that allows scheduling and managing queues of tasks across multiple workers. It helps in efficiently handling long-running jobs with support for retries, priorities, and fault tolerance.
 
 3. **Docker** 
-    - Docker is a platform for developing, shipping, and running applications in lightweight, portable containers, while TimescaleDB is a time-series database built on PostgreSQL, designed for handling large volumes of time-stamped data efficiently.
+   - Docker is a platform for developing, shipping, and running applications in lightweight, portable containers, while TimescaleDB is a time-series database built on PostgreSQL, designed for handling large volumes of time-stamped data efficiently.
     ```bash
     **DOCKER**
       # 1. Status of Docker
@@ -198,6 +208,20 @@ Go to [http://localhost:7420] in your browser.
       # 5. Docker restart
          > docker restart <container_id>
     ```
+4. **Google Perspective API**
+   - A machine-learning API by Google/Jigsaw that scores text for different types of toxicity to help with moderation.
+   - Attributes
+      - **toxicity**: Likelihood the text is rude, disrespectful, or harmful.
+      - **severe_toxicity**: Stronger, more intense toxicity such as aggressive harassment.
+      - **identity_attack**: Attacks targeting a person or group based on identity (race, gender, etc.).
+      - **insult**: Direct or indirect insulting, degrading, or mocking language.
+      - **threat**: Text that suggests harm or violence toward someone.
+      - **profanity**: Use of curse words or vulgar expressions.
+      - **sexually_explicit**: Contains explicit or graphic sexual content.
+      - **flirtation**: Light romantic or suggestive language.
+      - **obscene**: Offensive or indecent content beyond normal profanity.
+      - **spam**: Unwanted, repetitive, promotional, or irrelevant messages.
+      - **unsubstantial**: Lacks meaningful content; low-effort or empty comments.
 
 ## 🏃‍♂️ Running the Crawlers
 
@@ -214,13 +238,19 @@ Go to [http://localhost:7420] in your browser.
 > python3 4chan_crawler/crawler.py --collect-posts *<board_1>*
    - Example: python3 4chan_crawler/crawler.py --collect-posts "pol" 
 
-# 3. Start Faktory for multiple Subreddit
+# 3. Start Faktory for multiple boards
 > python3 4chan_crawler/cold_start_crawler.py --collect-posts *<board_1>* *<board_2>*
    - Example: python3 4chan_crawler/cold_start_crawler.py --collect-posts "pol" "int" "g" "out" "sp" 
 > python3 4chan_crawler/crawler.py --collect-posts *<board_1>* *<board_2>*
    - Example: python3 4chan_crawler/crawler.py --collect-posts "pol" "int" "g" "out" "sp" 
 
-# 4. Show help
+# 4. Start Faktory for collecting post with toxicity
+> python3 4chan_crawler/cold_start_crawler.py --collect-posts *<board_1>* *<board_2>* --score-toxicity
+   - Example: python3 4chan_crawler/cold_start_crawler.py --collect-posts "pol" "int" "g" "out" "sp" 
+> python3 4chan_crawler/crawler.py --collect-posts *<board_1>* *<board_2>* --score-toxicity
+   - Example: python3 4chan_crawler/crawler.py --collect-posts "pol" "int" "g" "out" "sp" 
+
+# 5. Show help
 > python3 4chan_crawler/cold_start_crawler.py --help   
 > python3 4chan_crawler/crawler.py --help   
 ```
@@ -248,7 +278,19 @@ Go to [http://localhost:7420] in your browser.
 > python3 reddit_crawler/crawler.py --collect-comments *<subredit_name1>* *<subredit_name2>*
    - Example: python3 reddit_crawler/crawler.py --collect-comments "geopolitics" "technology" "AutoGPT" "sports" "ArtificialInteligence"
 
-#4. Show help
+#5. Start Faktory for collecting post from multiple Subreddit with toxicity value
+> python3 reddit_crawler/cold_start_crawler.py --collect-posts *<subredit_name1>* *<subredit_name2>*
+   - Example: python3 reddit_crawler/cold_start_crawler.py --collect-posts "Technology" "geopolitics" "Outdoors" --score-toxicity
+> python3 reddit_crawler/crawler.py --collect-posts *<subredit_name1>* *<subredit_name2>*
+   - Example: python3 reddit_crawler/crawler.py --collect-posts "geopolitics" "technology" "AutoGPT" "sports" "ArtificialInteligence" --score-toxicity
+
+#6. Start Faktory for collecting comments from multiple Subreddit with toxicity value
+> python3 reddit_crawler/cold_start_crawler.py --collect-comments *<subredit_name1>* *<subredit_name2>*
+   - Example: python3 reddit_crawler/cold_start_crawler.py --collect-comments "Technology" "geopolitics" "Outdoors" --score-toxicity
+> python3 reddit_crawler/crawler.py --collect-comments *<subredit_name1>* *<subredit_name2>*
+   - Example: python3 reddit_crawler/crawler.py --collect-comments "geopolitics" "technology" "AutoGPT" "sports" "ArtificialInteligence" --score-toxicity
+
+#7. Show help
 > python3 reddit_crawler/cold_start_crawler.py --help   
 > python3 reddit_crawler/crawler.py --help  
 ``` 

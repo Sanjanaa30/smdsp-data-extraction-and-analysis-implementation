@@ -2,22 +2,21 @@
 
 ### Sanjana Shivanand
 **Implementation Contributions:**
-- Developed the 4chan data collection pipeline (threads, posts, boards).
-- Implemented scheduler, HTTP fetcher, and parser modules for 4chan.
-- Integrated 4chan data storage and indexing with PostgreSQL.
-- Documented 4chan crawler modules and contributed to the system architecture diagram.
-- Performed data analysis and generated visualizations for 4chan board activity.
+- Implemented Google Perspective API integration for 4Chan toxicity analysis
+- Designed and developed 11 comprehensive visualization scripts for data analysis
+- Implemented sentiment analysis pipeline for cross-platform text evaluation
+- Built cross-regional activity analysis system with intelligent time-based region inference
+
 
 ### Karthik Maganahalli Prakash
 **Implementation Contributions:**
-- Developed the Reddit data collection pipeline (subreddits, posts, comments).
-- Integrated Reddit data storage and indexing with PostgreSQL.
-- Generated reusable code for Faktory, Logger, and PLSQL.
-- Documented Reddit crawler modules and contributed to the system architecture diagram.
-- Performed data analysis and generated visualizations for Reddit subreddit activity.
+- Implemented Google Perspective API integration for Reddit toxicity scoring
+- Developed data visualization suite with reusable chart components (line, bar, stacked area)
+- Implemented sophisticated text pre-processing pipeline for clean data analysis
+- Maintained GitHub repository with comprehensive code reviews and PR management
+- Created policy change tracking mechanism to monitor discussion patterns around major announcements
 
 ### Both Together
-- Designed the overall system architecture and Faktory job scheduling.
-- Set up and configured Docker environments for database and job queue services.
-- Managed database migrations and schema updates using SQLx CLI and Rust.
-- Maintained version control and documentation consistency across all implementation deliverables.
+- Researched about search topics for project 3
+- Worked on Reports generation
+

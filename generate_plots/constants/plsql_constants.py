@@ -20,9 +20,9 @@ GET_COMMENTS_FROM_REDDIT_CRAWLER = "SELECT body, created_timestamp FROM comments
 # Cross-Regional Activity Analysis
 GET_CHAN_POSTS_WITH_REGION = "SELECT post_no, country_name, post_time, created_at FROM posts WHERE created_at >= %s AND created_at < %s ORDER BY created_at"
 
-GET_REDDIT_POSTS_WITH_TIMESTAMP = "SELECT unique_name, created_at, created_timestamp FROM posts created_timestamp >= %s AND created_timestamp < %s ORDER BY created_timestamp"
+GET_REDDIT_POSTS_WITH_TIMESTAMP = "SELECT unique_name, created_at, created_timestamp FROM posts WHERE created_timestamp >= %s AND created_timestamp < %s ORDER BY created_timestamp"
 
-GET_REDDIT_COMMENTS_WITH_TIMESTAMP = "SELECT comment_id, created_utc, created_timestamp FROM comments created_timestamp >= %s AND created_timestamp < %s ORDER BY created_timestamp"
+GET_REDDIT_COMMENTS_WITH_TIMESTAMP = "SELECT comment_id, created_utc, created_timestamp FROM comments WHERE created_timestamp >= %s AND created_timestamp < %s ORDER BY created_timestamp"
 
 # Policy Changes
 CHAN_DATA_POLICY_KEYWORDS = (

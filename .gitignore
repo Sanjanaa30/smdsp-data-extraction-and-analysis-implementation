@@ -3,4 +3,5 @@ __pycache__/
 4chan_crawler/logs/*
 reddit_crawler/logs/*
 generate_plots/logs/*
+*.png
 generate_plots/output/*

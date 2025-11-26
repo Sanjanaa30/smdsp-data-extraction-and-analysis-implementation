@@ -332,7 +332,7 @@ Go to [http://localhost:7420] in your browser.
 
 10. **policy_changes.py**: Tracks policy-related keyword mentions around announcement dates and visualizes discussion timeline with multi-platform comparison.
     
-    ![Policy Changes Timeline](generate_plots/output/U.S._100%_Additional_Tariff_on_Chinese_Port_Equipment_(Effective_2025-11-09).png)
+    ![Policy Changes Timeline](generate_plots/output/U.S._Additional_Tariff_on_Chinese_Port_Equipment.png)
 
 11. **toxicity_by_platform.py**: Compares mean toxicity levels across different boards/subreddits with post count statistics and platform-wide visualizations.
 

@@ -31,7 +31,7 @@ SELECT
     comment AS text,
     toxicity
 FROM toxicity
-WHERE subreddit IN ('autogpt', 'Ai', 'technology', 'geopolitics')
+WHERE subreddit IN ('AutoGPT', 'ArtificialInteligence', 'technology', 'geopolitics')
   AND comment IS NOT NULL
   AND toxicity IS NOT NULL;
 """

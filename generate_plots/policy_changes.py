@@ -166,7 +166,6 @@ def visualize_policy_timeline(combined_data, announcement_date, title="Policy Di
     
     # Create the plot
     fig, ax = plt.subplots(figsize=(14, 7))
-    
     # Define colors for platforms
     colors = {
         '4chan': '#FF6B6B',
@@ -211,7 +210,7 @@ def visualize_policy_timeline(combined_data, announcement_date, title="Policy Di
     
     # Customize the chart
     ax.set_xlabel('Date', fontsize=13, fontweight='bold')
-    ax.set_ylabel('Number of Policy-Related Posts/Comments', fontsize=13, fontweight='bold')
+    ax.set_ylabel('Number of Policy-Related Posts/Comments in Hundreds', fontsize=13, fontweight='bold')
     ax.set_title(title, fontsize=15, fontweight='bold', pad=20)
     
     # Format x-axis with dates

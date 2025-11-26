@@ -254,7 +254,7 @@ Go to [http://localhost:7420] in your browser.
 > python3 4chan_crawler/cold_start_crawler.py --help   
 > python3 4chan_crawler/crawler.py --help   
 ```
-## Reddit crawler
+### Reddit crawler
 ```bash
 # 1. Start Faktory for updating new Subreddit
 > python3 reddit_crawler/cold_start_crawler.py *--update-new-subreddit*
@@ -294,6 +294,50 @@ Go to [http://localhost:7420] in your browser.
 > python3 reddit_crawler/cold_start_crawler.py --help   
 > python3 reddit_crawler/crawler.py --help  
 ``` 
+
+
+
+### Generating Plots
+
+1. **activity_snapshot.py**: Generates line graphs for hourly and daily post counts for a given board within a specified date range.
+   
+   ![Daily Activity](generate_plots/output/Daily_Post_Counts_on__pol__(Nov_1-14,_2025).png)
+   ![Hourly Activity](generate_plots/output/Hourly_Post_Counts_on__pol__(Nov_20,_2025).png)
+
+2. **ai_modals_keywords_distribution.py**: Counts AI model keyword mentions and displays their distribution as bar charts across 4chan and Reddit platforms.
+
+3. **ai_sentiment_vader_kde.py**: Computes VADER sentiment polarity scores for AI-related posts and visualizes distribution using KDE plots by platform.
+      ![Sentiment Distribution](generate_plots/output/Sentiment_distrubutions_for_AI.jpg)
+4. **collect_ai_related_posts.py**: Filters and exports AI-related posts using strict keyword matching with word-boundary detection for short keywords.
+
+5. **combined_post_length_vs_toxicity.py**: Creates side-by-side comparison plots showing post length vs mean toxicity for both 4chan and Reddit platforms with detailed statistics.
+   
+   ![Combined Post Length Comparison](generate_plots/output/Post_Length_vs_Toxicity_-_4chan_vs_Reddit_Comparison.png)
+
+6. **cross_regional_activity.py**: Analyzes geographic discussion patterns by inferring regions from UTC timestamps and country data, with cross-regional correlation analysis.
+   
+   ![Cross-Regional Activity](generate_plots/output/Cross-Regional_Post_Activity_Over_Time.png)
+
+7. **dataset_readability_summary.py**: Calculates readability metrics (sentence length, TTR, toxicity correlation, overall scores) and generates comparative bar charts.
+
+   ![Dataset-readability-summary](generate_plots/output/readability_for_ML_usefulness.jpg)
+
+8. **keywords_frequency_over_time.py**: Tracks AI model mentions over time and creates stacked area charts showing temporal trends by model category.
+   
+   ![AI Model Mentions](generate_plots/output/AI_Model_Mentions_Over_Time_in_Social_Media_(4Chan_and_Reddit).png)
+
+9. **mean_toxicity.py**: Calculates mean toxicity values across all attributes (toxicity, severe_toxicity, insult, etc.) and generates comparative bar charts.
+   
+   ![Mean Toxicity Comparison](generate_plots/output/Mean_Toxicity_Scores_Comparison_4chan_vs_Reddit.png)
+
+10. **policy_changes.py**: Tracks policy-related keyword mentions around announcement dates and visualizes discussion timeline with multi-platform comparison.
+    
+    ![Policy Changes Timeline](generate_plots/output/U.S._100%_Additional_Tariff_on_Chinese_Port_Equipment_(Effective_2025-11-09).png)
+
+11. **toxicity_by_platform.py**: Compares mean toxicity levels across different boards/subreddits with post count statistics and platform-wide visualizations.
+
+      ![Averge toxicity by board/subreddit](generate_plots/output/Average_TOXICITY_in_each_Board_Subreddit_(4chan_and_Reddit).png)
+
 
 ## 👋 Data & Ethics
 - Respect each platform’s Terms of Service and robots policies.

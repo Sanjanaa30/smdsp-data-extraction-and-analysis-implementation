@@ -4,7 +4,7 @@ import pandas as pd
 
 from utils.plsql import PLSQL
 from utils.logger import Logger
-from utils.ai_keywords import AI_KEYWORDS
+from constants.constants import AI_KEYWORDS
 
 logger = Logger("prepare_ai_posts_sample").get_logger()
 
